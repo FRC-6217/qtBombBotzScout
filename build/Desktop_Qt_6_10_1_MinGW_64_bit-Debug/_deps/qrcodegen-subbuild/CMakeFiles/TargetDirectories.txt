@@ -1,0 +1,3 @@
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate.dir
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/edit_cache.dir
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/rebuild_cache.dir

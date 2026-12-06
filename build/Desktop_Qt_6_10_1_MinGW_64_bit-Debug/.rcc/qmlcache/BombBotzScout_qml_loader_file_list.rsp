@@ -1,0 +1,12 @@
+--resource
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/.qt/rcc/qmake_BombBotzScout.qrc
+--resource
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/.qt/rcc/BombBotzScout_raw_qml_0.qrc
+--resource
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/.qt/rcc/BombBotzScout_raw_res_0.qrc
+/qt/qml/BombBotzScout/qml/Main.qml
+/qt/qml/BombBotzScout/qml/CounterField.qml
+/qt/qml/BombBotzScout/qml/RadioField.qml
+/qt/qml/BombBotzScout/qml/ScoutingForm.qml
+/qt/qml/BombBotzScout/qml/SavedRecords.qml
+/qt/qml/BombBotzScout/qml/QRPage.qml

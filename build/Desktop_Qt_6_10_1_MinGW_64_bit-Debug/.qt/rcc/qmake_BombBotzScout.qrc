@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/BombBotzScout">
+    <file alias="qmldir">C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/BombBotzScout/qmldir</file>
+  </qresource>
+</RCC>
+

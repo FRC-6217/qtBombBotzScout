@@ -1,0 +1,21 @@
+# ninja log v6
+5	259	8182172602504252	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-mkdir	ee03e530d7432f5d
+1958	2131	8182172621252463	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-patch	bca8262cbd586e81
+5	259	8182172602504252	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-mkdir	ee03e530d7432f5d
+1803	1958	8182172619550018	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-update	4f10074bcde93e56
+261	1802	8182172617976833	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-download	70330a5926e57d95
+261	1802	8182172617976833	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-download	70330a5926e57d95
+1803	1958	8182172619550018	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-update	4f10074bcde93e56
+1958	2131	8182172621252463	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-patch	bca8262cbd586e81
+2132	2325	8182172623229687	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-configure	49ad5ea79ef3a20e
+2132	2325	8182172623229687	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-configure	49ad5ea79ef3a20e
+2325	2526	8182172625199157	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-build	624bd7fe279204c1
+2325	2526	8182172625199157	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-build	624bd7fe279204c1
+2526	2722	8182172627085366	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-install	bccf0aa7a8ba7d2
+2526	2722	8182172627085366	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-install	bccf0aa7a8ba7d2
+2722	2881	8182172628726706	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-test	86b711a10fbffd2c
+2722	2881	8182172628726706	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-test	86b711a10fbffd2c
+2881	3060	8182172630558332	CMakeFiles/qrcodegen-populate-complete	e942fafad7c49401
+2881	3060	8182172630558332	qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-done	e942fafad7c49401
+2881	3060	8182172630558332	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate-complete	e942fafad7c49401
+2881	3060	8182172630558332	C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-done	e942fafad7c49401

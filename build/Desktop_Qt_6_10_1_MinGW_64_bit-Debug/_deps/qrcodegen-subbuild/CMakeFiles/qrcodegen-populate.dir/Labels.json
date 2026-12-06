@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate-complete.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-build.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-configure.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-download.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-install.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-patch.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-test.rule"
+		},
+		{
+			"file" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"qrcodegen-populate"
+		],
+		"name" : "qrcodegen-populate"
+	}
+}

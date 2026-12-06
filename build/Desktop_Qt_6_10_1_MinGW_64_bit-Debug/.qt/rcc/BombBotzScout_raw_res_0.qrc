@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/BombBotzScout/">
+    <file alias="sample_config.json">C:/git/BombBotzScout/sample_config.json</file>
+  </qresource>
+</RCC>
+

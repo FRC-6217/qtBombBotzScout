@@ -1,0 +1,14 @@
+# Target labels
+ qrcodegen-populate
+# Source files and their labels
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/CMakeFiles/qrcodegen-populate-complete.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-build.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-configure.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-download.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-install.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-mkdir.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-patch.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-test.rule
+C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/_deps/qrcodegen-subbuild/qrcodegen-populate-prefix/src/qrcodegen-populate-stamp/qrcodegen-populate-update.rule

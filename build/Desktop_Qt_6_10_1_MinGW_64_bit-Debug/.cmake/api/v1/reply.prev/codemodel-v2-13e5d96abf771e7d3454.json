@@ -1,0 +1,204 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "BombBotzScout",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout-Debug-a6b6b90857467ca4cbbd.json",
+					"name" : "BombBotzScout",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_autogen-Debug-300ab7fbbf02bc4d92f1.json",
+					"name" : "BombBotzScout_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_autogen_timestamp_deps-Debug-69a40f262db91adcecc6.json",
+					"name" : "BombBotzScout_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_copy_qml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_copy_qml-Debug-d8ed1eec19d8c58339b2.json",
+					"name" : "BombBotzScout_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_copy_res::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_copy_res-Debug-85de73a6ecdf9d202dba.json",
+					"name" : "BombBotzScout_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_qmlimportscan-Debug-e149edb1d34ad0e70e86.json",
+					"name" : "BombBotzScout_qmlimportscan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_qmllint-Debug-6150b00f1d794b023268.json",
+					"name" : "BombBotzScout_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_qmllint_json-Debug-66cd879feeab0076dc28.json",
+					"name" : "BombBotzScout_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_qmllint_module-Debug-3e0b02611979ea108065.json",
+					"name" : "BombBotzScout_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "BombBotzScout_qmltyperegistration::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-BombBotzScout_qmltyperegistration-Debug-23535fa4ab5b97bbccf0.json",
+					"name" : "BombBotzScout_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_aotstats-Debug-fb22b1fd5a178dbfdae7.json",
+					"name" : "all_aotstats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint-Debug-011f171e52489f97ce35.json",
+					"name" : "all_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_json-Debug-dfd92a8631386e5777ac.json",
+					"name" : "all_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_module-Debug-e8ffcea1e8e45ebb623f.json",
+					"name" : "all_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmltyperegistrations::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmltyperegistrations-Debug-9d6415d938059abd1975.json",
+					"name" : "all_qmltyperegistrations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-generate_qmlls_build_ini_file-Debug-ca29768f0684f0332258.json",
+					"name" : "generate_qmlls_build_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_BombBotzScout_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_BombBotzScout_aotstats_target-Debug-9e8f31d3b61f64da199e.json",
+					"name" : "module_BombBotzScout_aotstats_target",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/git/BombBotzScout/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug",
+		"source" : "C:/git/BombBotzScout"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
