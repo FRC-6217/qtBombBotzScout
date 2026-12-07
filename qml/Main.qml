@@ -10,12 +10,12 @@ ApplicationWindow {
     property var scoringValues: ({})
     property var teamChoices: []
     property var allianceChoices: [
-        { label: "Blue 1", alliance: "B", position: 1 },
-        { label: "Blue 2", alliance: "B", position: 2 },
-        { label: "Blue 3", alliance: "B", position: 3 },
-        { label: "Red 1", alliance: "R", position: 1 },
-        { label: "Red 2", alliance: "R", position: 2 },
-        { label: "Red 3", alliance: "R", position: 3 }
+        { label: "Blue 1", alliance: "B", alliancePosition: "B1" },
+        { label: "Blue 2", alliance: "B", alliancePosition: "B2" },
+        { label: "Blue 3", alliance: "B", alliancePosition: "B3" },
+        { label: "Red 1", alliance: "R", alliancePosition: "R1" },
+        { label: "Red 2", alliance: "R", alliancePosition: "R2" },
+        { label: "Red 3", alliance: "R", alliancePosition: "R3" }
     ]
     function openRecord(id) {
         let record = scoutBackend.recordById(id)
@@ -60,7 +60,7 @@ ApplicationWindow {
                     id: matchBox; Layout.fillWidth: true
                     model: scoutBackend.matches
                     textRole: "matchNumber"; valueRole: "matchId"
-                    delegate: ItemDelegate { required property var modelData; width: matchBox.width; text: modelData.type + " " + modelData.matchNumber + " | " + modelData.dateTime }
+                    delegate: ItemDelegate { required property var modelData; width: matchBox.width; text: modelData.type + " " + modelData.matchNumber }
                     displayText: currentIndex >= 0 ? model[currentIndex].type + " " + model[currentIndex].matchNumber : "Select match"
                     onCurrentValueChanged: {
                         window.teamChoices = scoutBackend.teamsForMatch(Number(currentValue))
@@ -68,7 +68,7 @@ ApplicationWindow {
                             let first = window.teamChoices[0]
                             teamBox.currentIndex = teamBox.indexOfValue(first.teamId)
                             allianceBox.currentIndex = window.allianceChoices.findIndex(
-                                x => x.alliance === first.alliance && x.position === first.alliancePosition)
+                                x => x.alliance === first.alliance && x.alliancePosition === first.alliancePosition)
                         }
                     }
                 }
@@ -86,7 +86,7 @@ ApplicationWindow {
                     onCurrentValueChanged: {
                         let assignment = window.teamChoices.find(x => x.teamId === Number(currentValue))
                         if (assignment) allianceBox.currentIndex = window.allianceChoices.findIndex(
-                            x => x.alliance === assignment.alliance && x.position === assignment.alliancePosition)
+                            x => x.alliance === assignment.alliance && x.alliancePosition === assignment.alliancePosition)
                     }
                 }
                 Label { text: "Alliance Position (can be overridden)" }
@@ -102,13 +102,13 @@ ApplicationWindow {
                         let scout = scoutBackend.scouts[scoutBox.currentIndex]
                         let match = scoutBackend.matches[matchBox.currentIndex]
                         let team = scoutBackend.teams[teamBox.currentIndex]
-                        let position = window.allianceChoices[allianceBox.currentIndex]
+                        let alliancePosition = window.allianceChoices[allianceBox.currentIndex]
                         window.currentRecord = {
                             gameId: 11, scoutId: scout.scoutId,
                             scoutName: scout.firstName + " " + scout.lastName,
                             matchId: match.matchId, matchNumber: match.type + " " + match.matchNumber,
                             teamId: team.teamId, teamNumber: team.teamNumber,
-                            alliance: position.alliance, alliancePosition: position.position,
+                            alliance: alliancePosition.alliance, alliancePosition: alliancePosition.alliancePosition,
                             scoutComment: ""
                         }
                         window.scoringValues = ({})

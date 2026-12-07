@@ -176,14 +176,16 @@ QVariantMap ScoutBackend::readRecord(const QString &id) const {
 QVariantMap ScoutBackend::recordById(const QString &id) const { return readRecord(id); }
 QString ScoutBackend::saveRecord(const QVariantMap &record) {
     auto data = record;
-    // A scouting slot is uniquely identified by match, alliance, and position.
+    // A scouting slot is uniquely identified by match, alliance, and alliancePosition.
     // Red 1 and Blue 1 must never overwrite each other.
     const int matchId = data.value("matchId").toInt();
-    const int position = data.value("alliancePosition").toInt();
+    const QString alliancePosition = data.value("alliancePosition").toString().trimmed().toUpper();
     const QString alliance = data.value("alliance").toString().trimmed().toUpper();
-    if (matchId <= 0 || position < 1 || position > 3 ||
+    if (matchId <= 0 ||
+        (alliancePosition != "B1" && alliancePosition != "B2" && alliancePosition != "B3" &&
+         alliancePosition != "R1" && alliancePosition != "R2" && alliancePosition != "R3") ||
         (alliance != "R" && alliance != "B")) {
-        error_ = "A match, alliance (Red/Blue), and position (1-3) are required";
+        error_ = "A match, alliance (Red/Blue), and alliance position are required";
         return {};
     }
     data["alliance"] = alliance;
@@ -194,7 +196,7 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
         const auto existing = entry.toMap();
         const QString existingId = existing.value("recordId").toString();
         if (existing.value("matchId").toInt() == matchId &&
-            existing.value("alliancePosition").toInt() == position &&
+            existing.value("alliancePosition").toString().trimmed().toUpper() == alliancePosition &&
             existing.value("alliance").toString().trimmed().toUpper() == alliance) {
             if (id.isEmpty()) id = existingId;
             if (existingId == id) original = existing;
@@ -208,8 +210,8 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
     if (!original.isEmpty() && original.contains("createdAt"))
         data["createdAt"] = original.value("createdAt");
     if (!data.contains("createdAt"))
-        data["createdAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
-    data["updatedAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
+        data["createdAt"] = QDateTime::currentDateTime().toString("M/d/yyyy HH:mm");
+    data["updatedAt"] = QDateTime::currentDateTime().toString("M/d/yyyy HH:mm");
     if (!QDir().mkpath(dataDirectory())) {
         error_ = "Cannot create record directory";
         return {};

@@ -23,7 +23,7 @@ Page {
                 width: list.width - 6
                 ColumnLayout {
                     width: parent.width
-                    Label { text: "Match " + itemFrame.modelData.matchNumber + " | Team " + itemFrame.modelData.teamNumber; font.bold: true }
+                    Label { text: "Match " + itemFrame.modelData.matchNumber + " | Pos " + itemFrame.modelData.alliancePosition + " | Team " + itemFrame.modelData.teamNumber; font.bold: true }
                     Label { text: "Scout: " + (itemFrame.modelData.scoutName || itemFrame.modelData.scoutId) }
                     Label { text: "Saved: " + itemFrame.modelData.updatedAt; font.pixelSize: 12 }
                     RowLayout {
