@@ -1,3 +1,4 @@
+#include <QDebug>
 #include "ScoutBackend.h"
 #include "qrcodegen.hpp"
 #include <QCoreApplication>
@@ -50,6 +51,7 @@ ScoutBackend::ScoutBackend(QRProvider *provider, QObject *parent) : QObject(pare
     }
     QTimer::singleShot(0, this, &ScoutBackend::refreshConfiguration);
 }
+int ScoutBackend::gameId() const { return config_.value("gameId").toInt(); }
 QString ScoutBackend::title() const { return QString("%1 %2 | %3").arg(config_.value("gameYear").toString(), config_.value("gameName").toString(), config_.value("eventName").toString()); }
 QVariantList ScoutBackend::scouts() const { return config_.value("Scouts").toList(); }
 QVariantList ScoutBackend::matches() const { return config_.value("Matches").toList(); }
@@ -150,13 +152,66 @@ QVariantList ScoutBackend::teamsForMatch(int matchId) const {
             if (team.value("teamId").toInt() != assignment.value("teamId").toInt()) continue;
             assignment["teamNumber"] = team.value("teamNumber");
             assignment["teamName"] = team.value("teamName");
-            assignment["display"] = QString("%1%2 | %3 %4").arg(assignment.value("alliance").toString(), assignment.value("alliancePosition").toString(), team.value("teamNumber").toString(), team.value("teamName").toString());
+            assignment["display"] = QString("%1 | %2 %3").arg(assignment.value("alliancePosition").toString(), team.value("teamNumber").toString(), team.value("teamName").toString());
             result.append(assignment);
             break;
         }
     }
     return result;
 }
+QVariantList ScoutBackend::matchSlots(int matchId) const {
+    QVariantList result;
+    const QVariantList scheduled = teamsForMatch(matchId);
+    const QVariantList allTeams = teams();
+    for (const QString &alliance : {QStringLiteral("R"), QStringLiteral("B")}) {
+        for (int position = 1; position <= 3; ++position) {
+            QVariantMap slot{{"alliance", alliance}, {"alliancePosition", position}, {"teamId", 0}};
+            for (const auto &v : scheduled)
+            {
+                const auto team = v.toMap();
+                QString teamAlliance =
+                    team.value("alliance")
+                        .toString()
+                        .trimmed()
+                        .toUpper();
+                QString teamPosition =
+                    team.value("alliancePosition")
+                        .toString()
+                        .trimmed()
+                        .toUpper();
+                QString expectedPosition =
+                    alliance + QString::number(position);
+                if (teamAlliance == alliance &&
+                    teamPosition == expectedPosition)
+                {
+                    slot["teamId"] = team.value("teamId");
+
+                    break;
+                }
+            }
+            for (const auto &v : records_) {
+                const auto record = v.toMap();
+                if (record.value("matchId").toInt() == matchId &&
+                    record.value("alliance").toString().trimmed().compare(alliance, Qt::CaseInsensitive) == 0 &&
+                    record.value("alliancePosition").toInt() == position) {
+                    slot["teamId"] = record.value("teamId");
+                    slot["savedRecordId"] = record.value("recordId");
+                    break;
+                }
+            }
+            for (const auto &v : allTeams) {
+                const auto team = v.toMap();
+                if (team.value("teamId").toInt() == slot.value("teamId").toInt()) {
+                    slot["teamNumber"] = team.value("teamNumber");
+                    break;
+                }
+            }
+            result.append(slot);
+        }
+    }
+    return result;
+}
+
 void ScoutBackend::refreshRecords() {
     records_.clear(); QDir dir(dataDirectory());
     for (const auto &name : dir.entryList({"*.json"}, QDir::Files, QDir::Time)) {
@@ -174,18 +229,27 @@ QVariantMap ScoutBackend::readRecord(const QString &id) const {
     return {};
 }
 QVariantMap ScoutBackend::recordById(const QString &id) const { return readRecord(id); }
+QVariantMap ScoutBackend::recordForSlot(int matchId, const QString &alliance, int position) const {
+    for (const auto &v : records_) {
+        const auto record = v.toMap();
+        if (record.value("matchId").toInt() == matchId &&
+            record.value("alliance").toString().compare(alliance, Qt::CaseInsensitive) == 0 &&
+            record.value("alliancePosition").toInt() == position)
+            return record;
+    }
+    return {};
+}
+
 QString ScoutBackend::saveRecord(const QVariantMap &record) {
     auto data = record;
-    // A scouting slot is uniquely identified by match, alliance, and alliancePosition.
+    // A scouting slot is uniquely identified by match, alliance, and position.
     // Red 1 and Blue 1 must never overwrite each other.
     const int matchId = data.value("matchId").toInt();
-    const QString alliancePosition = data.value("alliancePosition").toString().trimmed().toUpper();
+    const int position = data.value("alliancePosition").toInt();
     const QString alliance = data.value("alliance").toString().trimmed().toUpper();
-    if (matchId <= 0 ||
-        (alliancePosition != "B1" && alliancePosition != "B2" && alliancePosition != "B3" &&
-         alliancePosition != "R1" && alliancePosition != "R2" && alliancePosition != "R3") ||
+    if (matchId <= 0 || position < 1 || position > 3 ||
         (alliance != "R" && alliance != "B")) {
-        error_ = "A match, alliance (Red/Blue), and alliance position are required";
+        error_ = "A match, alliance (Red/Blue), and position (1-3) are required";
         return {};
     }
     data["alliance"] = alliance;
@@ -196,7 +260,7 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
         const auto existing = entry.toMap();
         const QString existingId = existing.value("recordId").toString();
         if (existing.value("matchId").toInt() == matchId &&
-            existing.value("alliancePosition").toString().trimmed().toUpper() == alliancePosition &&
+            existing.value("alliancePosition").toInt() == position &&
             existing.value("alliance").toString().trimmed().toUpper() == alliance) {
             if (id.isEmpty()) id = existingId;
             if (existingId == id) original = existing;
@@ -210,8 +274,8 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
     if (!original.isEmpty() && original.contains("createdAt"))
         data["createdAt"] = original.value("createdAt");
     if (!data.contains("createdAt"))
-        data["createdAt"] = QDateTime::currentDateTime().toString("M/d/yyyy HH:mm");
-    data["updatedAt"] = QDateTime::currentDateTime().toString("M/d/yyyy HH:mm");
+        data["createdAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
+    data["updatedAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
     if (!QDir().mkpath(dataDirectory())) {
         error_ = "Cannot create record directory";
         return {};
@@ -236,8 +300,17 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
 QString ScoutBackend::makeUrl(const QVariantMap &record) const {
     QUrl url("https://bbscout.azurewebsites.net/upsertScoutRecord.php");
     QUrlQuery q;
-    for (const QString &key : {"scoutId", "matchId", "teamId", "alliancePosition", "scoutComment"})
+    for (const QString &key : {"scoutId", "matchId", "teamId"})
         q.addQueryItem(key, record.value(key).toString());
+    QString alliance = record.value("alliance").toString().trimmed().toUpper();
+    QString position = record.value("alliancePosition").toString().trimmed().toUpper();
+    // Accept older records storing the combined value as R1/B2.
+    if (position.size() == 2 && (position.startsWith('R') || position.startsWith('B'))) {
+        alliance = position.left(1);
+        position = position.mid(1);
+    }
+    q.addQueryItem("alliancePosition", alliance + position);
+    q.addQueryItem("scoutComment", record.value("scoutComment").toString());
     auto values = record.value("values").toMap();
     for (int i = 1; i <= 20; ++i) {
         QString key = QString("value%1").arg(i);
@@ -262,3 +335,19 @@ bool ScoutBackend::deleteRecord(const QString &id) {
 }
 QString ScoutBackend::qrSource() const { return qrSource_; }
 QString ScoutBackend::lastUrl() const { return lastUrl_; }
+
+// Deletes only local scouting record JSON files, never the cached configuration.
+// Returns number of files deleted, or -1 on a partial failure.
+int ScoutBackend::deleteAllRecords() {
+    QDir dir(dataDirectory());
+    const QStringList names = dir.entryList({"*.json"}, QDir::Files);
+    int deleted = 0;
+    bool failed = false;
+    for (const QString &name : names) {
+        if (QFile::remove(dir.filePath(name))) ++deleted;
+        else failed = true;
+    }
+    refreshRecords();
+    error_ = failed ? QString("Could not delete every record (%1 deleted)").arg(deleted) : QString();
+    return failed ? -1 : deleted;
+}

@@ -18,6 +18,7 @@ private:
 class ScoutBackend : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString title READ title NOTIFY configChanged)
+    Q_PROPERTY(int gameId READ gameId NOTIFY configChanged)
     Q_PROPERTY(QVariantList scouts READ scouts NOTIFY configChanged)
     Q_PROPERTY(QVariantList matches READ matches NOTIFY configChanged)
     Q_PROPERTY(QVariantList teams READ teams NOTIFY configChanged)
@@ -31,6 +32,7 @@ class ScoutBackend : public QObject {
 public:
     explicit ScoutBackend(QRProvider *provider, QObject *parent = nullptr);
     QString title() const;
+    int gameId() const;
     QVariantList scouts() const;
     QVariantList matches() const;
     QVariantList teams() const;
@@ -44,10 +46,13 @@ public:
     Q_INVOKABLE void refreshConfiguration();
     Q_INVOKABLE bool loadConfig(const QString &path);
     Q_INVOKABLE QVariantList teamsForMatch(int matchId) const;
+    Q_INVOKABLE QVariantList matchSlots(int matchId) const;
     Q_INVOKABLE QVariantMap recordById(const QString &recordId) const;
+    Q_INVOKABLE QVariantMap recordForSlot(int matchId, const QString &alliance, int position) const;
     Q_INVOKABLE QString saveRecord(const QVariantMap &record);
     Q_INVOKABLE bool showQr(const QString &recordId);
     Q_INVOKABLE bool deleteRecord(const QString &recordId);
+    Q_INVOKABLE int deleteAllRecords();
     Q_INVOKABLE QString dataDirectory() const;
     Q_INVOKABLE QString errorText() const;
 signals:

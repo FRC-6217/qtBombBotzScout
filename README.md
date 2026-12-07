@@ -63,3 +63,13 @@ The Qt Network module requests the exact PHP URL above at startup, validates JSO
 ## Duplicate prevention
 
 Saving uses `(matchId, alliance, alliancePosition)` as the unique local scouting slot. A new save for the same slot overwrites the existing JSON file (preserving its UUID and creation timestamp) and regenerates the QR from the updated data. Red 1 and Blue 1 are different slots. Team and scout may change without creating an additional record. Previously accumulated duplicate files for that slot are removed after a successful save. This rule applies to **local storage** only; the PHP endpoint's upsert behavior is unchanged.
+
+## Match-first navigation
+
+The startup page is now a scrolling list of all matches from the downloaded JSON. Each match with assigned robots displays one button per scheduled alliance slot (e.g., B1 5275, R1 3276). Tapping a robot opens a scouting page with **Scout, Match, Team, Alliance Position, all dynamic objectives, and comments**. All four selectors remain editable, including team substitutions. If a record already exists for that match/alliance/position, it opens with its saved values. Matches without `Teams` assignments (such as practice matches in the supplied export) are listed with a no-assignments notice and no robot buttons. Saving preserves local overwrite-by-slot and QR regeneration.
+
+## Match list and selection fixes
+
+- Unscheduled matches show six alliance-position buttons, opening the form with team unselected.
+- Saved records initialize Scout and Alliance Position selections after ComboBox models are ready.
+- The most recently selected scout is remembered across new records during the app session. Saved records keep their own scout selection.

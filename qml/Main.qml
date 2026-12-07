@@ -1,135 +1,298 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+
 ApplicationWindow {
     id: window
-    width: 850; height: 850
+    width: 900
+    height: 850
     visible: true
     title: "Bomb-Botz Scouting"
+    property int lastScoutId: -1
     property var currentRecord: ({})
     property var scoringValues: ({})
-    property var teamChoices: []
     property var allianceChoices: [
-        { label: "Blue 1", alliance: "B", alliancePosition: "B1" },
-        { label: "Blue 2", alliance: "B", alliancePosition: "B2" },
-        { label: "Blue 3", alliance: "B", alliancePosition: "B3" },
-        { label: "Red 1", alliance: "R", alliancePosition: "R1" },
-        { label: "Red 2", alliance: "R", alliancePosition: "R2" },
-        { label: "Red 3", alliance: "R", alliancePosition: "R3" }
+        { label: "Red 1", alliance: "R", position: 1 },
+        { label: "Red 2", alliance: "R", position: 2 },
+        { label: "Red 3", alliance: "R", position: 3 },
+        { label: "Blue 1", alliance: "B", position: 1 },
+        { label: "Blue 2", alliance: "B", position: 2 },
+        { label: "Blue 3", alliance: "B", position: 3 }
     ]
+
+    function teamInfo(teamId) {
+        for (let t of scoutBackend.teams)
+            if (Number(t.teamId) === Number(teamId)) return t
+        return { teamId: teamId, teamNumber: "?", teamName: "Unknown team" }
+    }
+    function matchInfo(matchId) {
+        for (let m of scoutBackend.matches)
+            if (Number(m.matchId) === Number(matchId)) return m
+        return { matchId: matchId, type: "Match", matchNumber: "?" }
+    }
+    function openSlot(match, assignment) {
+        let existing = scoutBackend.recordForSlot(Number(match.matchId),
+                                                   assignment.alliance, Number(assignment.alliancePosition))
+        let team = teamInfo(assignment.teamId)
+        currentRecord = existing.recordId ? Object.assign({}, existing) : {
+            gameId: scoutBackend.gameId,
+            scoutId: 0,
+            scoutName: "",
+            matchId: match.matchId,
+            matchNumber: match.type + " " + match.matchNumber,
+            teamId: team.teamId,
+            teamNumber: team.teamNumber,
+            alliance: assignment.alliance,
+            alliancePosition: assignment.alliancePosition,
+            scoutComment: ""
+        }
+        if (!existing.recordId && lastScoutId > 0) {
+            currentRecord.scoutId = lastScoutId
+        }
+        scoringValues = Object.assign({}, existing.values || {})
+        stack.push(formPage)
+    }
     function openRecord(id) {
-        let record = scoutBackend.recordById(id)
-        if (!record.recordId) return
-        currentRecord = record
-        scoringValues = Object.assign({}, record.values || {})
+        let existing = scoutBackend.recordById(id)
+        if (!existing.recordId) return
+        currentRecord = Object.assign({}, existing)
+        scoringValues = Object.assign({}, existing.values || {})
         stack.pop(null)
         stack.push(formPage)
     }
     function openQr(id) {
-        if (scoutBackend.showQr(id)) { stack.pop(null); stack.push(qrPage) }
-        else errorDialog.text = scoutBackend.errorText(), errorDialog.open()
+        if (scoutBackend.showQr(id)) {
+            stack.pop(null)
+            stack.push(qrPage)
+        } else {
+            errorDialog.message = scoutBackend.errorText()
+            errorDialog.open()
+        }
     }
-    Dialog { id: errorDialog; property string text: ""; title: "Error"; modal: true; standardButtons: Dialog.Ok; anchors.centerIn: parent; Label { text: errorDialog.text } }
+    Dialog {
+        id: errorDialog
+        property string message: ""
+        title: "Error"
+        modal: true
+        standardButtons: Dialog.Ok
+        anchors.centerIn: parent
+        Label { text: errorDialog.message; wrapMode: Text.Wrap }
+    }
     header: ToolBar {
         RowLayout {
             anchors.fill: parent
-            ToolButton { text: "Home"; onClicked: stack.pop(null) }
+            ToolButton { text: "Matches"; onClicked: stack.pop(null) }
             Label { text: scoutBackend.title; font.bold: true; elide: Text.ElideRight; Layout.fillWidth: true }
-            ToolButton { text: scoutBackend.refreshing ? "Loading..." : "Refresh"; enabled: !scoutBackend.refreshing; onClicked: scoutBackend.refreshConfiguration() }
+            ToolButton {
+                text: scoutBackend.refreshing ? "Loading..." : "Refresh"
+                enabled: !scoutBackend.refreshing
+                onClicked: scoutBackend.refreshConfiguration()
+            }
             ToolButton { text: "Saved"; onClicked: stack.push(savedPage) }
         }
     }
-    StackView { id: stack; anchors.fill: parent; initialItem: homePage }
+    StackView { id: stack; anchors.fill: parent; initialItem: matchListPage }
+
     Component {
-        id: homePage
+        id: matchListPage
         Page {
             ColumnLayout {
-                anchors.fill: parent; anchors.margins: 20; spacing: 15
-                Label { text: "Bomb-Botz Match Scouting"; font.pixelSize: 27; font.bold: true }
-                Label { text: scoutBackend.configMessage; Layout.fillWidth: true; wrapMode: Text.Wrap; color: "#555555" }
-                Label { text: "Scout" }
-                ComboBox {
-                    id: scoutBox; Layout.fillWidth: true
-                    model: scoutBackend.scouts
-                    textRole: "displayName"; valueRole: "scoutId"
-                    delegate: ItemDelegate { required property var modelData; width: scoutBox.width; text: modelData.firstName + " " + modelData.lastName }
-                    displayText: currentIndex >= 0 ? model[currentIndex].firstName + " " + model[currentIndex].lastName : "Select scout"
+                anchors.fill: parent
+                anchors.margins: 14
+                spacing: 10
+                Label { text: "Match Schedule"; font.pixelSize: 27; font.bold: true }
+                Label {
+                    text: scoutBackend.configMessage
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    color: "#555555"
                 }
-                Label { text: "Match" }
-                ComboBox {
-                    id: matchBox; Layout.fillWidth: true
+                Label {
+                    text: "Select a robot to open its scouting form. Each button represents one alliance position."
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                }
+                ListView {
+                    id: matchList
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    clip: true
+                    spacing: 8
                     model: scoutBackend.matches
-                    textRole: "matchNumber"; valueRole: "matchId"
-                    delegate: ItemDelegate { required property var modelData; width: matchBox.width; text: modelData.type + " " + modelData.matchNumber }
-                    displayText: currentIndex >= 0 ? model[currentIndex].type + " " + model[currentIndex].matchNumber : "Select match"
-                    onCurrentValueChanged: {
-                        window.teamChoices = scoutBackend.teamsForMatch(Number(currentValue))
-                        if (window.teamChoices.length) {
-                            let first = window.teamChoices[0]
-                            teamBox.currentIndex = teamBox.indexOfValue(first.teamId)
-                            allianceBox.currentIndex = window.allianceChoices.findIndex(
-                                x => x.alliance === first.alliance && x.alliancePosition === first.alliancePosition)
-                        }
-                    }
-                }
-                Label { text: "Team (select any event team if substitutions occur)" }
-                ComboBox {
-                    id: teamBox; Layout.fillWidth: true
-                    model: scoutBackend.teams
-                    textRole: "teamName"; valueRole: "teamId"
-                    delegate: ItemDelegate {
+                    delegate: Frame {
+                        id: matchFrame
                         required property var modelData
-                        width: teamBox.width
-                        text: modelData.teamNumber + " - " + modelData.teamName
-                    }
-                    displayText: currentIndex >= 0 ? model[currentIndex].teamNumber + " - " + model[currentIndex].teamName : "Select team"
-                    onCurrentValueChanged: {
-                        let assignment = window.teamChoices.find(x => x.teamId === Number(currentValue))
-                        if (assignment) allianceBox.currentIndex = window.allianceChoices.findIndex(
-                            x => x.alliance === assignment.alliance && x.alliancePosition === assignment.alliancePosition)
-                    }
-                }
-                Label { text: "Alliance Position (can be overridden)" }
-                ComboBox {
-                    id: allianceBox; Layout.fillWidth: true
-                    model: window.allianceChoices
-                    textRole: "label"
-                }
-                Button {
-                    text: "Start Scouting"; Layout.fillWidth: true; implicitHeight: 60
-                    enabled: scoutBox.currentIndex >= 0 && matchBox.currentIndex >= 0 && teamBox.currentIndex >= 0 && allianceBox.currentIndex >= 0
-                    onClicked: {
-                        let scout = scoutBackend.scouts[scoutBox.currentIndex]
-                        let match = scoutBackend.matches[matchBox.currentIndex]
-                        let team = scoutBackend.teams[teamBox.currentIndex]
-                        let alliancePosition = window.allianceChoices[allianceBox.currentIndex]
-                        window.currentRecord = {
-                            gameId: 11, scoutId: scout.scoutId,
-                            scoutName: scout.firstName + " " + scout.lastName,
-                            matchId: match.matchId, matchNumber: match.type + " " + match.matchNumber,
-                            teamId: team.teamId, teamNumber: team.teamNumber,
-                            alliance: alliancePosition.alliance, alliancePosition: alliancePosition.alliancePosition,
-                            scoutComment: ""
+                        width: matchList.width - 8
+                        property var allSlots: []
+                        function reloadSlots() {
+                            // Explicit refresh is needed because calling an invokable C++
+                            // function inside a QML binding does not expose its data dependencies.
+                            allSlots = scoutBackend.matchSlots(Number(modelData.matchId))
                         }
-                        window.scoringValues = ({})
-                        stack.push(formPage)
+                        Component.onCompleted: reloadSlots()
+                        Connections {
+                            target: scoutBackend
+                            function onConfigChanged() { matchFrame.reloadSlots() }
+                            function onRecordsChanged() { matchFrame.reloadSlots() }
+                        }
+                        ColumnLayout {
+                            width: parent.width
+                            spacing: 7
+                            Label {
+                                text: matchFrame.modelData.type + " " + matchFrame.modelData.matchNumber +
+                                      "   |   " + matchFrame.modelData.dateTime
+                                font.pixelSize: 18
+                                font.bold: true
+                                wrapMode: Text.Wrap
+                                Layout.fillWidth: true
+                            }
+                            Flow {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: Math.ceil(6 /
+                                      Math.max(1, Math.floor((matchList.width - 45) / 133))) * 66
+                                spacing: 8
+                                Repeater {
+                                    model: matchFrame.allSlots
+                                    delegate: Button {
+                                        required property var modelData
+                                        property var team: window.teamInfo(modelData.teamId)
+                                        text: modelData.alliance + modelData.alliancePosition +
+                                              (Number(modelData.teamId) ? "  |  " + modelData.teamNumber : "  |  Select team")
+                                        implicitWidth: 125
+                                        implicitHeight: 58
+                                        highlighted: modelData.alliance === "R"
+                                        onClicked: {
+                                            if (modelData.savedRecordId)
+                                                window.openRecord(modelData.savedRecordId)
+                                            else
+                                                window.openSlot(matchFrame.modelData, modelData)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
-                Button { text: "View Saved Records"; Layout.fillWidth: true; onClicked: stack.push(savedPage) }
-                Item { Layout.fillHeight: true }
             }
         }
     }
+
     Component {
         id: formPage
         Page {
             ColumnLayout {
-                anchors.fill: parent; anchors.margins: 12; spacing: 8
-                Label { text: window.currentRecord.matchNumber + " | Team " + window.currentRecord.teamNumber; font.pixelSize: 23; font.bold: true }
-                Label { text: "Scout: " + window.currentRecord.scoutName }
+                anchors.fill: parent
+                anchors.margins: 12
+                spacing: 8
+                Label { text: "Robot Scouting"; font.pixelSize: 25; font.bold: true }
+                GridLayout {
+                    Layout.fillWidth: true
+                    columns: width < 620 ? 1 : 2
+                    columnSpacing: 12
+                    rowSpacing: 6
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Label { text: "Scout" }
+                        ComboBox {
+                            id: scoutBox
+                            Layout.fillWidth: true
+                            model: scoutBackend.scouts
+                            textRole: "firstName"
+                            displayText: currentIndex >= 0 ? model[currentIndex].firstName + " " + model[currentIndex].lastName : "Select scout"
+                            delegate: ItemDelegate {
+                                required property var modelData
+                                width: scoutBox.width
+                                text: modelData.firstName + " " + modelData.lastName
+                            }
+                            function syncSelection() {
+                                let desired = Number(window.currentRecord.scoutId > 0 ? window.currentRecord.scoutId : window.lastScoutId)
+                                currentIndex = -1
+                                for (let i = 0; i < scoutBackend.scouts.length; ++i) {
+                                    if (Number(scoutBackend.scouts[i].scoutId) === desired) {
+                                        currentIndex = i
+                                        break
+                                    }
+                                }
+                            }
+                            Component.onCompleted: Qt.callLater(syncSelection)
+                            onModelChanged: Qt.callLater(syncSelection)
+                            onActivated: (index) => {
+                                window.lastScoutId = Number(scoutBackend.scouts[index].scoutId)
+                            }
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Label { text: "Match" }
+                        ComboBox {
+                            id: matchBox
+                            Layout.fillWidth: true
+                            model: scoutBackend.matches
+                            displayText: currentIndex >= 0 ? model[currentIndex].type + " " + model[currentIndex].matchNumber : "Select match"
+                            delegate: ItemDelegate {
+                                required property var modelData
+                                width: matchBox.width
+                                text: modelData.type + " " + modelData.matchNumber
+                            }
+                            Component.onCompleted: {
+                                currentIndex = -1
+                                for (let i = 0; i < scoutBackend.matches.length; i++)
+                                    if (Number(scoutBackend.matches[i].matchId) === Number(window.currentRecord.matchId)) {
+                                        currentIndex = i
+                                        break
+                                    }
+                            }
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Label { text: "Team (substitutions allowed)" }
+                        ComboBox {
+                            id: teamBox
+                            Layout.fillWidth: true
+                            model: scoutBackend.teams
+                            displayText: currentIndex >= 0 ? model[currentIndex].teamNumber + " - " + model[currentIndex].teamName : "Select team"
+                            delegate: ItemDelegate {
+                                required property var modelData
+                                width: teamBox.width
+                                text: modelData.teamNumber + " - " + modelData.teamName
+                            }
+                            Component.onCompleted: {
+                                currentIndex = -1
+                                for (let i = 0; i < scoutBackend.teams.length; i++)
+                                    if (Number(scoutBackend.teams[i].teamId) === Number(window.currentRecord.teamId)) {
+                                        currentIndex = i
+                                        break
+                                    }
+                            }
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Label { text: "Alliance Position" }
+                        ComboBox {
+                            id: allianceBox
+                            Layout.fillWidth: true
+                            model: window.allianceChoices
+                            textRole: "label"
+                            function syncSelection() {
+                                currentIndex = window.allianceChoices.findIndex(x =>
+                                    x.alliance === String(window.currentRecord.alliance || "").trim().toUpperCase() &&
+                                    Number(x.position) === Number(window.currentRecord.alliancePosition))
+                            }
+                            Component.onCompleted: Qt.callLater(syncSelection)
+                            onModelChanged: Qt.callLater(syncSelection)
+                        }
+                    }
+                }
+                Label {
+                    text: "Scoring Objectives"
+                    font.pixelSize: 18
+                    font.bold: true
+                }
                 ScoutingForm {
-                    id: form
-                    Layout.fillWidth: true; Layout.fillHeight: true
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
                     values: window.scoringValues
                     objectives: scoutBackend.objectives
                     rows: scoutBackend.rows
@@ -145,15 +308,32 @@ ApplicationWindow {
                 }
                 Button {
                     text: "Save and Show QR Code"
-                    Layout.fillWidth: true; implicitHeight: 58
+                    Layout.fillWidth: true
+                    implicitHeight: 58
+                    enabled: scoutBox.currentIndex >= 0 && matchBox.currentIndex >= 0 &&
+                             teamBox.currentIndex >= 0 && allianceBox.currentIndex >= 0
                     onClicked: {
+                        let scout = scoutBackend.scouts[scoutBox.currentIndex]
+                        let match = scoutBackend.matches[matchBox.currentIndex]
+                        let team = scoutBackend.teams[teamBox.currentIndex]
+                        let position = window.allianceChoices[allianceBox.currentIndex]
                         let record = Object.assign({}, window.currentRecord)
+                        window.lastScoutId = Number(scout.scoutId)
+                        record.scoutId = scout.scoutId
+                        record.scoutName = scout.firstName + " " + scout.lastName
+                        record.matchId = match.matchId
+                        record.matchNumber = match.type + " " + match.matchNumber
+                        record.teamId = team.teamId
+                        record.teamNumber = team.teamNumber
+                        record.alliance = position.alliance
+                        record.alliancePosition = position.position
                         record.scoutComment = comment.text
                         record.values = Object.assign({}, window.scoringValues)
                         for (let obj of scoutBackend.objectives) {
                             let key = "value" + obj.sortOrder
                             if (record.values[key] === undefined) {
-                                if (obj.scoringType === "Integer") record.values[key] = Number(obj.lowRangeValue ?? 0)
+                                if (obj.scoringType === "Integer")
+                                    record.values[key] = Number(obj.lowRangeValue ?? 0)
                                 else {
                                     let first = (obj.ObjectivesValues || [])[0]
                                     record.values[key] = first ? Number(first.integerValue ?? first.displayValue ?? 0) : 0
@@ -161,13 +341,23 @@ ApplicationWindow {
                             }
                         }
                         let id = scoutBackend.saveRecord(record)
-                        if (!id) { errorDialog.text = scoutBackend.errorText(); errorDialog.open(); return }
+                        if (!id) {
+                            errorDialog.message = scoutBackend.errorText()
+                            errorDialog.open()
+                            return
+                        }
                         window.openQr(id)
                     }
                 }
             }
         }
     }
-    Component { id: savedPage; SavedRecords { onEditRequested: id => window.openRecord(id); onQrRequested: id => window.openQr(id) } }
+    Component {
+        id: savedPage
+        SavedRecords {
+            onEditRequested: id => window.openRecord(id)
+            onQrRequested: id => window.openQr(id)
+        }
+    }
     Component { id: qrPage; QRPage {} }
 }

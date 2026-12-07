@@ -375,32 +375,32 @@
           {
             "teamId": 499,
             "alliance": "B",
-            "alliancePosition": "B1"
+            "alliancePosition": 1
           },
           {
             "teamId": 570,
             "alliance": "B",
-            "alliancePosition": "B2"
+            "alliancePosition": 2
           },
           {
             "teamId": 136,
             "alliance": "B",
-            "alliancePosition": "B3"
+            "alliancePosition": 3
           },
           {
             "teamId": 42,
             "alliance": "R",
-            "alliancePosition": "R1"
+            "alliancePosition": 1
           },
           {
             "teamId": 484,
             "alliance": "R",
-            "alliancePosition": "R2"
+            "alliancePosition": 2
           },
           {
             "teamId": 140,
             "alliance": "R",
-            "alliancePosition": "R3"
+            "alliancePosition": 3
           }
         ]
       }
