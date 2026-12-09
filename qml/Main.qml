@@ -9,6 +9,7 @@ ApplicationWindow {
     visible: true
     title: "Bomb-Botz Scouting"
     property int lastScoutId: -1
+    property string selectedPositionFilter: ""
     property var currentRecord: ({})
     property var scoringValues: ({})
     property var allianceChoices: [
@@ -78,6 +79,44 @@ ApplicationWindow {
         anchors.centerIn: parent
         Label { text: errorDialog.message; wrapMode: Text.Wrap }
     }
+    Dialog {
+        id: startupPositionDialog
+        title: "Which robot position are you scouting?"
+        modal: true
+        closePolicy: Popup.NoAutoClose
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(window.width - 32, 430)
+        ColumnLayout {
+            width: parent.width
+            spacing: 12
+            Label { text: "Choose one position, or show all robots."; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            ComboBox {
+                id: startupPositionBox
+                Layout.fillWidth: true
+                model: window.allianceChoices
+                textRole: "label"
+                currentIndex: 0
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Button {
+                    text: "Show All"
+                    Layout.fillWidth: true
+                    onClicked: { window.selectedPositionFilter = ""; startupPositionDialog.close() }
+                }
+                Button {
+                    text: "Use Position"
+                    Layout.fillWidth: true
+                    onClicked: {
+                        let choice = window.allianceChoices[startupPositionBox.currentIndex]
+                        window.selectedPositionFilter = choice.alliance + choice.position
+                        startupPositionDialog.close()
+                    }
+                }
+            }
+        }
+    }
+    Component.onCompleted: Qt.callLater(function() { startupPositionDialog.open() })
     header: ToolBar {
         RowLayout {
             anchors.fill: parent
@@ -87,6 +126,10 @@ ApplicationWindow {
                 text: scoutBackend.refreshing ? "Loading..." : "Refresh"
                 enabled: !scoutBackend.refreshing
                 onClicked: scoutBackend.refreshConfiguration()
+            }
+            ToolButton {
+                text: window.selectedPositionFilter === "" ? "All Positions" : window.selectedPositionFilter
+                onClicked: startupPositionDialog.open()
             }
             ToolButton { text: "Saved"; onClicked: stack.push(savedPage) }
         }
@@ -148,11 +191,15 @@ ApplicationWindow {
                             }
                             Flow {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: Math.ceil(6 /
+                                Layout.preferredHeight: Math.ceil((window.selectedPositionFilter === "" ? 6 : 1) /
                                       Math.max(1, Math.floor((matchList.width - 45) / 133))) * 46
                                 spacing: 8
                                 Repeater {
-                                    model: matchFrame.allSlots
+                                    model: matchFrame.allSlots.filter(function(slot) {
+                                        return window.selectedPositionFilter === "" ||
+                                            (String(slot.alliance).toUpperCase() +
+                                             String(slot.alliancePosition).replace(/^[RB]/i, "")) === window.selectedPositionFilter
+                                    })
                                     delegate: Button {
                                         required property var modelData
                                         property var team: window.teamInfo(modelData.teamId)
