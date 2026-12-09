@@ -141,7 +141,7 @@ ApplicationWindow {
                             Label {
                                 text: matchFrame.modelData.type + " " + matchFrame.modelData.matchNumber +
                                       "   |   " + matchFrame.modelData.dateTime
-                                font.pixelSize: 18
+                                font.pixelSize: 14
                                 font.bold: true
                                 wrapMode: Text.Wrap
                                 Layout.fillWidth: true
@@ -149,7 +149,7 @@ ApplicationWindow {
                             Flow {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: Math.ceil(6 /
-                                      Math.max(1, Math.floor((matchList.width - 45) / 133))) * 66
+                                      Math.max(1, Math.floor((matchList.width - 45) / 133))) * 46
                                 spacing: 8
                                 Repeater {
                                     model: matchFrame.allSlots
@@ -159,8 +159,14 @@ ApplicationWindow {
                                         text: modelData.alliance + modelData.alliancePosition +
                                               (Number(modelData.teamId) ? "  |  " + modelData.teamNumber : "  |  Select team")
                                         implicitWidth: 125
-                                        implicitHeight: 58
-                                        highlighted: modelData.alliance === "R"
+                                        implicitHeight: 38
+                                        property bool hasSaved: Boolean(modelData.savedRecordId) ||
+                                            scoutBackend.savedRecords.some(r =>
+                                                Number(r.matchId) === Number(matchFrame.modelData.matchId) &&
+                                                String(r.alliance || "").toUpperCase() === String(modelData.alliance).toUpperCase() &&
+                                                String(r.alliancePosition).replace(/^[RB]/i, "") === String(modelData.alliancePosition).replace(/^[RB]/i, ""))
+                                        highlighted: hasSaved
+                                        font.bold: hasSaved
                                         onClicked: {
                                             if (modelData.savedRecordId)
                                                 window.openRecord(modelData.savedRecordId)

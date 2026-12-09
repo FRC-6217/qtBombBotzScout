@@ -1,4 +1,3 @@
-#include <QDebug>
 #include "ScoutBackend.h"
 #include "qrcodegen.hpp"
 #include <QCoreApplication>
@@ -274,8 +273,8 @@ QString ScoutBackend::saveRecord(const QVariantMap &record) {
     if (!original.isEmpty() && original.contains("createdAt"))
         data["createdAt"] = original.value("createdAt");
     if (!data.contains("createdAt"))
-        data["createdAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
-    data["updatedAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
+        data["createdAt"] = QDateTime::currentDateTime().toString("M/d/yy hh:mm");
+    data["updatedAt"] = QDateTime::currentDateTime().toString("M/d/yy hh:mm");
     if (!QDir().mkpath(dataDirectory())) {
         error_ = "Cannot create record directory";
         return {};

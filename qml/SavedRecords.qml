@@ -5,6 +5,35 @@ Page {
     id: root
     signal editRequested(string id)
     signal qrRequested(string id)
+    function sortedRecords() {
+        let records = Array.from(scoutBackend.savedRecords)
+        const match = r => {
+            let text = String(r.matchNumber || "")
+            let type = text.match(/^([A-Za-z]+)/)
+            let nums = text.match(/\d+/g) || []
+            return { type: type ? type[1].toUpperCase() : "", nums: nums.map(Number) }
+        }
+        const pos = r => {
+            let a = String(r.alliance || "").toUpperCase()
+            let p = String(r.alliancePosition || "").toUpperCase()
+            if (/^[RB][123]$/.test(p)) return p
+            return a + p
+        }
+        records.sort((a,b) => {
+            let x=match(a), y=match(b)
+            // Group by match type; numerical match number descending within each group.
+            if (x.type !== y.type) return x.type.localeCompare(y.type)
+            for (let i=0; i<Math.max(x.nums.length,y.nums.length); i++) {
+                let diff=(y.nums[i] || 0)-(x.nums[i] || 0)
+                if (diff) return diff
+            }
+            let ax=pos(a), bx=pos(b)
+            // Red 1-3, then Blue 1-3
+            const order = z => (z[0] === "R" ? 0 : 1)*3 + (Number(z[1]) || 0)
+            return order(ax)-order(bx)
+        })
+        return records
+    }
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 14
@@ -51,20 +80,24 @@ Page {
             Layout.fillHeight: true
             clip: true
             spacing: 8
-            model: scoutBackend.savedRecords
+            model: root.sortedRecords()
+            Connections {
+                target: scoutBackend
+                function onRecordsChanged() { list.model = root.sortedRecords() }
+            }
             delegate: Frame {
                 id: itemFrame
                 required property var modelData
                 width: list.width - 6
                 ColumnLayout {
                     width: parent.width
-                    Label { text: "Match " + itemFrame.modelData.matchNumber + " | Team " + itemFrame.modelData.teamNumber; font.bold: true }
-                    Label { text: "Scout: " + (itemFrame.modelData.scoutName || itemFrame.modelData.scoutId) }
-                    Label { text: "Saved: " + itemFrame.modelData.updatedAt; font.pixelSize: 12 }
+                    Label { text: "Match " + itemFrame.modelData.matchNumber + " | Pos " + itemFrame.modelData.alliance + itemFrame.modelData.alliancePosition + " | Team " + itemFrame.modelData.teamNumber +
+                                  ", Scout: " + (itemFrame.modelData.scoutName || itemFrame.modelData.scoutId) +
+                                  ", Saved: " + itemFrame.modelData.updatedAt; font.pixelSize: 10 }
                     RowLayout {
-                        Button { text: "Show QR"; onClicked: root.qrRequested(itemFrame.modelData.recordId) }
-                        Button { text: "Edit"; onClicked: root.editRequested(itemFrame.modelData.recordId) }
-                        Button { text: "Delete"; onClicked: confirm.open() }
+                        Button { text: "Show QR"; onClicked: root.qrRequested(itemFrame.modelData.recordId); font.pixelSize: 10 }
+                        Button { text: "Edit"; onClicked: root.editRequested(itemFrame.modelData.recordId); font.pixelSize: 10 }
+                        Button { text: "Delete"; onClicked: confirm.open(); font.pixelSize: 10 }
                     }
                 }
                 Dialog {

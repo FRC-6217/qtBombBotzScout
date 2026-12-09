@@ -370,37 +370,37 @@
         "matchId": 17350,
         "matchNumber": "1",
         "type": "QM",
-        "dateTime": "2026-11-21T09:30:00",
+        "dateTime": "11/21/26 09:30AM",
         "Teams": [
           {
             "teamId": 499,
             "alliance": "B",
-            "alliancePosition": 1
+            "alliancePosition": "B1"
           },
           {
             "teamId": 570,
             "alliance": "B",
-            "alliancePosition": 2
+            "alliancePosition": "B2"
           },
           {
             "teamId": 136,
             "alliance": "B",
-            "alliancePosition": 3
+            "alliancePosition": "B3"
           },
           {
             "teamId": 42,
             "alliance": "R",
-            "alliancePosition": 1
+            "alliancePosition": "R1"
           },
           {
             "teamId": 484,
             "alliance": "R",
-            "alliancePosition": 2
+            "alliancePosition": "R2"
           },
           {
             "teamId": 140,
             "alliance": "R",
-            "alliancePosition": 3
+            "alliancePosition": "R3"
           }
         ]
       }
