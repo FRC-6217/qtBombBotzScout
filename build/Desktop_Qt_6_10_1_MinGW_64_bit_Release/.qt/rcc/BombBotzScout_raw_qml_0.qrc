@@ -1,0 +1,11 @@
+<RCC>
+  <qresource prefix="/qt/qml/BombBotzScout/">
+    <file alias="qml/Main.qml">C:/git/qtBombBotzScout/qml/Main.qml</file>
+    <file alias="qml/CounterField.qml">C:/git/qtBombBotzScout/qml/CounterField.qml</file>
+    <file alias="qml/RadioField.qml">C:/git/qtBombBotzScout/qml/RadioField.qml</file>
+    <file alias="qml/ScoutingForm.qml">C:/git/qtBombBotzScout/qml/ScoutingForm.qml</file>
+    <file alias="qml/SavedRecords.qml">C:/git/qtBombBotzScout/qml/SavedRecords.qml</file>
+    <file alias="qml/QRPage.qml">C:/git/qtBombBotzScout/qml/QRPage.qml</file>
+  </qresource>
+</RCC>
+

@@ -1,0 +1,11 @@
+module BombBotzScout
+typeinfo BombBotzScout.qmltypes
+prefer :/qt/qml/BombBotzScout/
+Main 1.0 qml/Main.qml
+CounterField 1.0 qml/CounterField.qml
+RadioField 1.0 qml/RadioField.qml
+ScoutingForm 1.0 qml/ScoutingForm.qml
+SavedRecords 1.0 qml/SavedRecords.qml
+QRPage 1.0 qml/QRPage.qml
+depends QtQuick
+
