@@ -13,13 +13,27 @@ ScrollView {
         spacing: 12
         Repeater {
             model: root.rows
-            delegate: RowLayout {
-                id: row
+            delegate: ColumnLayout {
+                id: sectionRow
                 required property var modelData
                 Layout.fillWidth: true
-                spacing: 16
+                spacing: 4
+                Label {
+                    visible: sectionRow.modelData.groupStart && String(sectionRow.modelData.objectiveGroup).length > 0
+                    text: String(sectionRow.modelData.objectiveGroup)
+                    font.pixelSize: 21
+                    font.bold: true
+                    font.underline: true
+                    Layout.fillWidth: true
+                    topPadding: 14
+                    bottomPadding: 5
+                }
+                RowLayout {
+                    id: row
+                    Layout.fillWidth: true
+                    spacing: 16
                 Repeater {
-                    model: row.modelData.fields
+                    model: sectionRow.modelData.fields
                     delegate: Frame {
                         id: field
                         required property var modelData
@@ -65,6 +79,7 @@ ScrollView {
                             }
                         }
                     }
+                }
                 }
             }
         }

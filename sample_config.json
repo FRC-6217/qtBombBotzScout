@@ -31,6 +31,7 @@
     "Objectives": [
       {
         "objectiveId": 613,
+        "objectiveGroup": "Autonomous",
         "name": "aFuel",
         "label": "Fuel:",
         "scoringType": "Integer",
@@ -41,6 +42,7 @@
       },
       {
         "objectiveId": 614,
+        "objectiveGroup": "Autonomous",
         "name": "aHpS",
         "label": "HP Shots:",
         "scoringType": "Integer",
@@ -51,6 +53,7 @@
       },
       {
         "objectiveId": 615,
+        "objectiveGroup": "Autonomous",
         "name": "aHpM",
         "label": "Made:",
         "scoringType": "Integer",
@@ -61,6 +64,7 @@
       },
       {
         "objectiveId": 616,
+        "objectiveGroup": "Autonomous",
         "name": "aClimb",
         "label": "Climb:",
         "scoringType": "Radio Button",
@@ -85,6 +89,7 @@
       },
       {
         "objectiveId": 617,
+        "objectiveGroup": "Autonomous",
         "name": "aWin",
         "label": "Win Auto:",
         "scoringType": "Radio Button",
@@ -109,6 +114,7 @@
       },
       {
         "objectiveId": 618,
+        "objectiveGroup": "Tele Op",
         "name": "toFuel",
         "label": "Fuel:",
         "scoringType": "Integer",
@@ -119,6 +125,7 @@
       },
       {
         "objectiveId": 619,
+        "objectiveGroup": "Tele Op",
         "name": "toPass",
         "label": "Pass:",
         "scoringType": "Integer",
@@ -129,6 +136,7 @@
       },
       {
         "objectiveId": 620,
+        "objectiveGroup": "Tele Op",
         "name": "toHpS",
         "label": "HP Shots:",
         "scoringType": "Integer",
@@ -139,6 +147,7 @@
       },
       {
         "objectiveId": 621,
+        "objectiveGroup": "Tele Op",
         "name": "toHpM",
         "label": "Made:",
         "scoringType": "Integer",
@@ -149,6 +158,7 @@
       },
       {
         "objectiveId": 622,
+        "objectiveGroup": "End Game",
         "name": "toClimb",
         "label": "Climb:",
         "scoringType": "Radio Button",
@@ -187,6 +197,7 @@
       },
       {
         "objectiveId": 623,
+        "objectiveGroup": "End Game",
         "name": "toEGTime",
         "label": "Climb Time:",
         "scoringType": "Integer",
@@ -197,6 +208,7 @@
       },
       {
         "objectiveId": 624,
+        "objectiveGroup": "End Game",
         "name": "toDefense",
         "label": "Defense (0=None, 1=Poor to 4=Great):",
         "scoringType": "Radio Button",
@@ -242,6 +254,7 @@
       },
       {
         "objectiveId": 625,
+        "objectiveGroup": "End Game",
         "name": "Rating",
         "label": "How would you rate the robot (0-10)? (Gracious Professionalism):",
         "scoringType": "Radio Button",

@@ -338,11 +338,6 @@ ApplicationWindow {
                         }
                     }
                 }
-                Label {
-                    text: "Scoring Objectives"
-                    font.pixelSize: 18
-                    font.bold: true
-                }
                 ScoutingForm {
                     Layout.fillWidth: true
                     Layout.fillHeight: true

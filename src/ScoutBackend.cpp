@@ -62,14 +62,30 @@ QVariantList ScoutBackend::objectives() const {
 }
 QVariantList ScoutBackend::rows() const {
     QVariantList rows;
+    QString previousGroup;
+    bool first = true;
     for (const auto &v : objectives()) {
-        auto obj = v.toMap();
-        bool same = obj.value("sameLineAsPrevious").toString().compare("Y", Qt::CaseInsensitive) == 0;
-        if (!same || rows.isEmpty()) rows.append(QVariantMap{{"fields", QVariantList{obj}}});
-        else { auto row = rows.last().toMap(); auto fields = row.value("fields").toList(); fields.append(obj); row["fields"] = fields; rows.last() = row; }
+        const QVariantMap obj = v.toMap();
+        const QString group = obj.value("objectiveGroup").toString().trimmed();
+        const bool groupChanged = first || group != previousGroup;
+        const bool sameLine = obj.value("sameLineAsPrevious").toString().compare("Y", Qt::CaseInsensitive) == 0;
+        if (groupChanged || !sameLine || rows.isEmpty()) {
+            rows.append(QVariantMap{{"fields", QVariantList{obj}},
+                                    {"objectiveGroup", group},
+                                    {"groupStart", groupChanged}});
+        } else {
+            QVariantMap row = rows.last().toMap();
+            QVariantList fields = row.value("fields").toList();
+            fields.append(obj);
+            row["fields"] = fields;
+            rows.last() = row;
+        }
+        previousGroup = group;
+        first = false;
     }
     return rows;
 }
+
 QString ScoutBackend::dataDirectory() const { return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/records"; }
 QString ScoutBackend::errorText() const { return error_; }
 bool ScoutBackend::parseConfigBytes(const QByteArray &bytes, QVariantMap &parsed, QString &errorText) const {
