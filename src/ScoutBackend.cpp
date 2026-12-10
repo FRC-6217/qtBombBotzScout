@@ -178,52 +178,80 @@ QVariantList ScoutBackend::matchSlots(int matchId) const {
     QVariantList result;
     const QVariantList scheduled = teamsForMatch(matchId);
     const QVariantList allTeams = teams();
+
     for (const QString &alliance : {QStringLiteral("R"), QStringLiteral("B")}) {
         for (int position = 1; position <= 3; ++position) {
-            QVariantMap slot{{"alliance", alliance}, {"alliancePosition", position}, {"teamId", 0}};
-            for (const auto &v : scheduled)
-            {
+
+            QVariantMap slot{
+                {"alliance", alliance},
+                {"alliancePosition", position},
+                {"teamId", 0},
+                {"scoutRecordExists", "N"}
+            };
+
+            for (const auto &v : scheduled) {
                 const auto team = v.toMap();
+
                 QString teamAlliance =
                     team.value("alliance")
                         .toString()
                         .trimmed()
                         .toUpper();
+
                 QString teamPosition =
                     team.value("alliancePosition")
                         .toString()
                         .trimmed()
                         .toUpper();
+
                 QString expectedPosition =
                     alliance + QString::number(position);
+
                 if (teamAlliance == alliance &&
-                    teamPosition == expectedPosition)
-                {
+                    teamPosition == expectedPosition) {
+
                     slot["teamId"] = team.value("teamId");
+
+                    // Copy server scouting status
+                    slot["scoutRecordExists"] =
+                        team.value("scoutRecordExists", "N");
 
                     break;
                 }
             }
+
+            // Check locally saved scouting records
             for (const auto &v : records_) {
                 const auto record = v.toMap();
+
                 if (record.value("matchId").toInt() == matchId &&
-                    record.value("alliance").toString().trimmed().compare(alliance, Qt::CaseInsensitive) == 0 &&
+                    record.value("alliance").toString().trimmed()
+                            .compare(alliance, Qt::CaseInsensitive) == 0 &&
                     record.value("alliancePosition").toInt() == position) {
+
                     slot["teamId"] = record.value("teamId");
                     slot["savedRecordId"] = record.value("recordId");
+
                     break;
                 }
             }
+
+            // Resolve team number
             for (const auto &v : allTeams) {
                 const auto team = v.toMap();
-                if (team.value("teamId").toInt() == slot.value("teamId").toInt()) {
+
+                if (team.value("teamId").toInt() ==
+                    slot.value("teamId").toInt()) {
+
                     slot["teamNumber"] = team.value("teamNumber");
                     break;
                 }
             }
+
             result.append(slot);
         }
     }
+
     return result;
 }
 

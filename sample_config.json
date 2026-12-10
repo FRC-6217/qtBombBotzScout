@@ -388,32 +388,38 @@
           {
             "teamId": 499,
             "alliance": "B",
-            "alliancePosition": "B1"
+            "alliancePosition": "B1",
+            "scoutRecordExists": "Y"
           },
           {
             "teamId": 570,
             "alliance": "B",
-            "alliancePosition": "B2"
+            "alliancePosition": "B2",
+            "scoutRecordExists": "Y"
           },
           {
             "teamId": 136,
             "alliance": "B",
-            "alliancePosition": "B3"
+            "alliancePosition": "B3",
+            "scoutRecordExists": "N"
           },
           {
             "teamId": 42,
             "alliance": "R",
-            "alliancePosition": "R1"
+            "alliancePosition": "R1",
+            "scoutRecordExists": "N"
           },
           {
             "teamId": 484,
             "alliance": "R",
-            "alliancePosition": "R2"
+            "alliancePosition": "R2",
+            "scoutRecordExists": "N"
           },
           {
             "teamId": 140,
             "alliance": "R",
-            "alliancePosition": "R3"
+            "alliancePosition": "R3",
+            "scoutRecordExists": "N"
           }
         ]
       }

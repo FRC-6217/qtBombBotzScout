@@ -192,7 +192,7 @@ ApplicationWindow {
                             Flow {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: Math.ceil((window.selectedPositionFilter === "" ? 6 : 1) /
-                                      Math.max(1, Math.floor((matchList.width - 45) / 133))) * 46
+                                      Math.max(1, Math.floor((matchList.width - 45) / 133))) * 58
                                 spacing: 8
                                 Repeater {
                                     model: matchFrame.allSlots.filter(function(slot) {
@@ -200,25 +200,55 @@ ApplicationWindow {
                                             (String(slot.alliance).toUpperCase() +
                                              String(slot.alliancePosition).replace(/^[RB]/i, "")) === window.selectedPositionFilter
                                     })
-                                    delegate: Button {
+                                    delegate: Column {
                                         required property var modelData
-                                        property var team: window.teamInfo(modelData.teamId)
-                                        text: modelData.alliance + modelData.alliancePosition +
-                                              (Number(modelData.teamId) ? "  |  " + modelData.teamNumber : "  |  Select team")
-                                        implicitWidth: 125
-                                        implicitHeight: 38
-                                        property bool hasSaved: Boolean(modelData.savedRecordId) ||
-                                            scoutBackend.savedRecords.some(r =>
-                                                Number(r.matchId) === Number(matchFrame.modelData.matchId) &&
-                                                String(r.alliance || "").toUpperCase() === String(modelData.alliance).toUpperCase() &&
-                                                String(r.alliancePosition).replace(/^[RB]/i, "") === String(modelData.alliancePosition).replace(/^[RB]/i, ""))
-                                        highlighted: hasSaved
-                                        font.bold: hasSaved
-                                        onClicked: {
-                                            if (modelData.savedRecordId)
-                                                window.openRecord(modelData.savedRecordId)
-                                            else
-                                                window.openSlot(matchFrame.modelData, modelData)
+
+                                        width: 125
+                                        spacing: 2
+
+                                        Button {
+                                            id: scoutButton
+
+                                            property var slot: parent.modelData
+
+                                            width: 125
+                                            height: 38
+
+                                            text: slot.alliance + slot.alliancePosition +
+                                                  (Number(slot.teamId)
+                                                      ? "  |  " + slot.teamNumber
+                                                      : "  |  Select team")
+
+                                            property bool hasSaved:
+                                                Boolean(slot.savedRecordId) ||
+                                                scoutBackend.savedRecords.some(r =>
+                                                    Number(r.matchId) === Number(matchFrame.modelData.matchId) &&
+                                                    String(r.alliance || "").toUpperCase() ===
+                                                        String(slot.alliance).toUpperCase() &&
+                                                    String(r.alliancePosition).replace(/^[RB]/i, "") ===
+                                                        String(slot.alliancePosition).replace(/^[RB]/i, "")
+                                                )
+
+                                            highlighted: hasSaved
+                                            font.bold: hasSaved
+
+                                            onClicked: {
+                                                if (slot.savedRecordId)
+                                                    window.openRecord(slot.savedRecordId)
+                                                else
+                                                    window.openSlot(matchFrame.modelData, slot)
+                                            }
+                                        }
+
+                                        Label {
+                                            width: parent.width
+                                            text: "Scouted Already"
+                                            font.pixelSize: 10
+                                            color: "#666666"
+                                            horizontalAlignment: Text.AlignHCenter
+
+                                            visible: String(parent.modelData.scoutRecordExists || "")
+                                                         .toUpperCase() === "Y"
                                         }
                                     }
                                 }
